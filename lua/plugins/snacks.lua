@@ -3,13 +3,17 @@ return {
     priority = 1000,
     lazy = false,
     opts = {
-        animate = {
-            duration = 10,
-            easing = "inBounce",
-        },
-
         bigfile = { enabled = true },
-        dashboard = { enabled = true },
+        dashboard = {
+            sections = {
+                { section = "header" },
+                { section = "keys", gap = 1, padding = 1},
+                { pane = 2, section = "terminal", cmd = "cowthink Hmm...", indent = 10, height = 8, padding = 1},
+                { pane = 2, icon = " ", title = "Recent Files", section = "recent_files", indent = 2, padding = 1 },
+                { pane = 2, icon = " ", title = "Projects", section = "projects", indent = 2, padding = 1 },
+                { section = "startup" },
+            },
+        },
         explorer = { enabled = true },
         indent = { enabled = true },
         input = { enabled = true },
@@ -33,6 +37,6 @@ return {
         { "<leader>b", function() Snacks.picker.buffers() end, desc = "Buffers" },
         { "<leader>g", function() Snacks.picker.grep() end, desc = "Grep" },
         -- Terminal
-        { "<leader>tt", function() Snacks.terminal.toggle() end, desc = "Toggle Terminal"},
+        { "<leader>tt", function() Snacks.terminal.open() end, desc = "Toggle Terminal"},
     },
 }
